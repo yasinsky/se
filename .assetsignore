@@ -1,0 +1,10 @@
+node_modules
+package.json
+package-lock.json
+wrangler.jsonc
+.assetsignore
+.claude
+.wrangler
+.gitignore
+README.md
+PLACEHOLDERS.md

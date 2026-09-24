@@ -1,0 +1,16 @@
+{
+  "name": "yasinskiy-se",
+  "version": "1.0.0",
+  "description": "Static site. Hand-written HTML, CSS and vanilla JS — no framework, no build step, no CDN, no third-party requests. Everything the page loads is served from this same origin.",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "wrangler": "^4.136.1"
+  }
+}
