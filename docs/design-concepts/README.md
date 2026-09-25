@@ -89,9 +89,12 @@ type, numbered rows, no boxes, near-monochrome with one red.
 senior and calm. **Risk:** with little decoration, weak screenshots show — it
 needs good P2000 OS captures.
 
-## Recommendation
+## Decision
 
-**A** for a PMM role search (it signals a writer and strategist first), with
+**Chosen: A · Lab notebook** (2026-09-25). The final Figma prompt with A's
+tokens and the live copy is in `../figma-prompt.md`.
+
+Original recommendation: **A** for a PMM role search (it signals a writer and strategist first), with
 **B's screenshot frames and status dots** borrowed for the P2000 OS section
 only. That gives one "operator" moment without turning the site into a
 developer portfolio. C is the fallback if A feels too close to the reference.
