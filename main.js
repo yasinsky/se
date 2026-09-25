@@ -60,7 +60,7 @@
   /* ---- Reveal-on-scroll (runs once per element) ---- */
   if (!reduceMotion && "IntersectionObserver" in window) {
     var targets = document.querySelectorAll(
-      ".reveal-lines, .reveal-fade, .loop-block, .ledger-strip, .stack-block"
+      ".reveal-lines, .reveal-fade"
     );
     var io = new IntersectionObserver(
       function (entries) {

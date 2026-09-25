@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-concept="a" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design concepts — yasinskiy.se</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="specimen.css">
+</head>
+<body>
+
+<div class="switcher" role="toolbar" aria-label="Specimen controls">
+  <button type="button" data-set-concept="a" aria-pressed="true">A · Lab notebook</button>
+  <button type="button" data-set-concept="b" aria-pressed="false">B · Operator console</button>
+  <button type="button" data-set-concept="c" aria-pressed="false">C · Swiss index</button>
+  <button type="button" data-toggle-mode aria-pressed="false">Dark</button>
+  <span class="note">Specimen — not deployed</span>
+</div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="brand-name">Dmitriy Yasinskiy</span>
+      <span class="label">Product marketing, Sthlm</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#now">Experiments</a>
+      <a href="#built">Built</a>
+      <a href="#about">About</a>
+      <a class="btn" href="https://calendar.app.google/MUrYiEqL3NLDb85x6">Request a consultation</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="label">Now · September 2026</p>
+      <h1 class="h1">Product marketing, run as a <em>system</em>.</h1>
+      <p class="lede">I'm Dmitriy, a product marketer in Stockholm. I position and launch B2B and self-serve products — and I build the tools I do it with. Right now I'm running experiments on P2000 OS, my own product-marketing operating system.</p>
+      <a class="btn" href="https://calendar.app.google/MUrYiEqL3NLDb85x6">Request a consultation</a>
+    </div>
+    <figure style="margin:0">
+      <div class="portrait">portrait 4:5</div>
+      <figcaption class="portrait-cap label"><span>Dmitriy Yasinskiy</span><span>Stockholm, SE</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="now">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">01, Now running</p></div>
+    <div>
+      <h2 class="h2">Experiments, with the <em>reasoning</em> left in.</h2>
+      <ol class="exps">
+        <li class="exp">
+          <div class="exp-meta"><span class="chip" data-status="running">Running</span><span class="label">Sep 2026</span></div>
+          <div>
+            <h3 class="h3">Tracing every LLM call in P2000 OS</h3>
+            <dl>
+              <dt>Hypothesis</dt><dd>If cost and quality are visible per call, I can choose a model per task instead of per habit.</dd>
+              <dt>Measuring</dt><dd>Cost per task, validation-failure rate, latency — before and after.</dd>
+            </dl>
+          </div>
+        </li>
+        <li class="exp">
+          <div class="exp-meta"><span class="chip" data-status="learned">Learned</span><span class="label">[[date]]</span></div>
+          <div>
+            <h3 class="h3">Routing between two model providers under policy</h3>
+            <dl>
+              <dt>Hypothesis</dt><dd>Checking outputs against source evidence matters more than which model wrote them.</dd>
+              <dt>Result</dt><dd>[[result, one sentence]]</dd>
+            </dl>
+          </div>
+        </li>
+        <li class="exp">
+          <div class="exp-meta"><span class="chip" data-status="paused">Paused</span><span class="label">2026</span></div>
+          <div>
+            <h3 class="h3">Field notes in public — pmm.zone</h3>
+            <dl>
+              <dt>Hypothesis</dt><dd>Publishing the reasoning behind decisions brings better conversations than a CV does.</dd>
+              <dt>Measuring</dt><dd>Replies and calls that cite a note.</dd>
+            </dl>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="built">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">02, Built with P2000 OS</p></div>
+    <div>
+      <h2 class="h2">A product-marketing OS I <em>built</em> and use.</h2>
+      <div class="builds">
+        <article class="build">
+          <div class="shot" role="img" aria-label="Screenshot placeholder"></div>
+          <div class="build-body">
+            <h3 class="h3">Market Signals</h3>
+            <p>Collects competitor moves and email evidence into one feed, so positioning decisions start from sources, not memory.</p>
+            <div class="facts label"><span>Live module</span><span>Evidence-linked</span></div>
+          </div>
+        </article>
+        <article class="build">
+          <div class="shot" role="img" aria-label="Screenshot placeholder"></div>
+          <div class="build-body">
+            <h3 class="h3">AI Reasoning Router</h3>
+            <p>Picks OpenAI or Anthropic per task under policy, validates the output against source evidence, logs every decision and its cost.</p>
+            <div class="facts label"><span>306 tests passing</span><span>2 providers</span><span>Every call logged</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">03, Built outside it</p></div>
+    <div>
+      <h2 class="h2">Launches and levers at real companies.</h2>
+      <div class="metrics">
+        <div class="metric"><p class="metric-n">50+</p><h3 class="h3">deals influenced</h3><p>Segment feature launches at CtrlPrint, within 3 months, in a ~5-month enterprise cycle.</p></div>
+        <div class="metric"><p class="metric-n">+10%</p><h3 class="h3">freemium activation</h3><p>Freemium and Workspaces launch at Mentimeter, with +5% paid MAU.</p></div>
+        <div class="metric"><p class="metric-n">10</p><h3 class="h3">infra products launched</h3><p>Positioning across servers, VPC, WAF and Kubernetes at Selectel.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">04, About</p></div>
+    <div>
+      <h2 class="h2">A sociologist who ended up <em>shipping</em> product.</h2>
+      <div class="about">
+        <div class="about-copy">
+          <p>I trained in sociology, and it stuck: most of what I've shipped — pricing, onboarding rebuilds, freemium launches — started with interviews and a claim that needed evidence.</p>
+          <p>Fifteen years across infrastructure, consumer apps and compliance SaaS taught me that the message moves as fast as the product. So I run product marketing as a system, and lately I build that system myself.</p>
+        </div>
+        <aside class="side">
+          <div><span class="label">Focus</span><div class="tags"><span class="tag">Positioning</span><span class="tag">Launches</span><span class="tag">PLG &amp; monetisation</span><span class="tag">Pricing</span><span class="tag">Customer research</span><span class="tag">AI tooling</span></div></div>
+          <div><span class="label">Experience</span><ul class="rows"><li><span>CtrlPrint</span><span>2024–now</span></li><li><span>Mentimeter</span><span>2023–24</span></li><li><span>Fishbrain</span><span>2021–23</span></li><li><span>Selectel</span><span>2017–19</span></li></ul></div>
+          <div><span class="label">Languages</span><ul class="rows"><li><span>English</span><span>Professional</span></li><li><span>Swedish</span><span>B1</span></li></ul></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec consult">
+  <div class="wrap">
+    <p class="label">05, Consultation</p>
+    <h2 class="h2">Have a launch or a <em>positioning</em> problem?</h2>
+    <p class="lede">Thirty minutes, one question, a straight answer.</p>
+    <a class="btn" href="https://calendar.app.google/MUrYiEqL3NLDb85x6">Request a consultation</a>
+    <p class="alt">Or write to yasinsky@me.com</p>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap label"><span>Dmitriy Yasinskiy · Stockholm</span><span>No cookies. No tracking.</span></div>
+</footer>
+
+<script src="specimen.js"></script>
+</body>
+</html>

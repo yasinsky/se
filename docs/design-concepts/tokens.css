@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Design-system concepts for yasinskiy.se — tokens only.
+   Three concepts, each with light + dark. Components read these variables
+   and never hard-code values (see specimen.css).
+   Fonts: only the self-hosted families already in /fonts.
+   ========================================================================== */
+
+@font-face { font-family: "Newsreader"; src: url("../../fonts/newsreader-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../../fonts/newsreader-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../../fonts/newsreader-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("../../fonts/inter-tight-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("../../fonts/inter-tight-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../fonts/jetbrains-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../fonts/jetbrains-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Inter Tight", -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  /* shared spacing scale (4px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --max-w: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+/* --------------------------------------------------------------------------
+   A — Lab notebook
+   Evolves today's site. Serif display, dated log entries, cool paper,
+   ink-blue accent (not the reference's rust).
+   -------------------------------------------------------------------------- */
+[data-concept="a"] {
+  --bg: #F1F2EE; --surface: #FAFBF8; --ink: #16181A; --muted: #5C6166;
+  --rule: #D3D7D0; --accent: #2B4A8C; --on-accent: #FFFFFF;
+  --st-running: #2B4A8C; --st-learned: #3C6B3F; --st-paused: #7A6A45;
+
+  --f-display: var(--serif); --f-body: var(--sans); --f-label: var(--mono);
+  --display-weight: 500; --display-tracking: -0.02em; --display-leading: 1.02;
+  --h1: clamp(2.6rem, 4.6vw + 1rem, 5.2rem);
+  --h2: clamp(2rem, 2.4vw + 1rem, 3.2rem);
+  --h3: 1.35rem;
+  --body: clamp(17px, 0.5vw + 15px, 19px);
+  --label: 12px; --label-tracking: 0.14em; --label-case: uppercase;
+  --metric: clamp(2.4rem, 3vw + 1rem, 3.6rem);
+  --accent-style: italic;           /* the one accent word per headline */
+
+  --radius: 0px; --rule-w: 1px; --frame-border: 1px solid var(--rule);
+  --btn-bg: var(--ink); --btn-fg: var(--bg);
+  --grid-bg: none;
+}
+[data-concept="a"][data-mode="dark"] {
+  --bg: #111315; --surface: #171A1C; --ink: #E6E8E4; --muted: #9AA0A5;
+  --rule: #2A2E31; --accent: #93AAE6; --on-accent: #111315;
+  --st-running: #93AAE6; --st-learned: #8DC08F; --st-paused: #C9B282;
+}
+
+/* --------------------------------------------------------------------------
+   B — Operator console
+   Mono-forward, dark by default, visible grid, status dots. The site looks
+   like the system it talks about (P2000 OS).
+   -------------------------------------------------------------------------- */
+[data-concept="b"] {
+  --bg: #0B0D0C; --surface: #121513; --ink: #D8E0D9; --muted: #85908A;
+  --rule: #242A26; --accent: #7BE0A0; --on-accent: #0B0D0C;
+  --st-running: #7BE0A0; --st-learned: #8FB8FF; --st-paused: #E8C06A;
+
+  --f-display: var(--mono); --f-body: var(--sans); --f-label: var(--mono);
+  --display-weight: 500; --display-tracking: -0.03em; --display-leading: 1.08;
+  --h1: clamp(2.1rem, 3.6vw + 1rem, 4.2rem);
+  --h2: clamp(1.6rem, 1.8vw + 1rem, 2.4rem);
+  --h3: 1.1rem;
+  --body: clamp(16px, 0.4vw + 14.5px, 18px);
+  --label: 12px; --label-tracking: 0.06em; --label-case: none;
+  --metric: clamp(2rem, 2.4vw + 1rem, 3rem);
+  --accent-style: normal;
+
+  --radius: 3px; --rule-w: 1px; --frame-border: 1px solid var(--rule);
+  --btn-bg: var(--accent); --btn-fg: var(--on-accent);
+  --grid-bg:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 48px 48px;
+}
+[data-concept="b"][data-mode="light"] {
+  --bg: #F2F3F0; --surface: #FFFFFF; --ink: #121513; --muted: #58615B;
+  --rule: #DADFD8; --accent: #11703F; --on-accent: #FFFFFF;
+  --st-running: #11703F; --st-learned: #2656B8; --st-paused: #8A6410;
+}
+
+/* --------------------------------------------------------------------------
+   C — Swiss index
+   Sans only, strict grid, numbered lists, near-monochrome, one red.
+   The most restrained of the three.
+   -------------------------------------------------------------------------- */
+[data-concept="c"] {
+  --bg: #FFFFFF; --surface: #F6F6F6; --ink: #0A0A0A; --muted: #6A6A6A;
+  --rule: #E2E2E2; --accent: #C8241A; --on-accent: #FFFFFF;
+  --st-running: #C8241A; --st-learned: #0A0A0A; --st-paused: #8A8A8A;
+
+  --f-display: var(--sans); --f-body: var(--sans); --f-label: var(--sans);
+  --display-weight: 500; --display-tracking: -0.045em; --display-leading: 0.98;
+  --h1: clamp(2.8rem, 6vw + 1rem, 6.4rem);
+  --h2: clamp(2rem, 3vw + 1rem, 3.6rem);
+  --h3: 1.2rem;
+  --body: clamp(16px, 0.4vw + 14.5px, 18px);
+  --label: 13px; --label-tracking: 0; --label-case: none;
+  --metric: clamp(2.6rem, 3.4vw + 1rem, 4rem);
+  --accent-style: normal;
+
+  --radius: 0px; --rule-w: 1px; --frame-border: 0;
+  --btn-bg: var(--ink); --btn-fg: var(--bg);
+  --grid-bg: none;
+}
+[data-concept="c"][data-mode="dark"] {
+  --bg: #0A0A0A; --surface: #151515; --ink: #F4F4F4; --muted: #9C9C9C;
+  --rule: #262626; --accent: #FF5A45; --on-accent: #0A0A0A;
+  --st-running: #FF5A45; --st-learned: #F4F4F4; --st-paused: #7A7A7A;
+}

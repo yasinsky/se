@@ -17,6 +17,11 @@ sitemap.xml
 _headers          (Cloudflare Pages / Netlify header syntax)
 fonts/            self-hosted woff2 subsets (SIL OFL)
 PLACEHOLDERS.md    every [[ ]] gap in the copy, listed
+docs/             planning (not deployed — see .assetsignore)
+  content-hierarchy.md   page structure and content rules
+  reference-notes.md     what we borrow from / avoid in the reference site
+  design-concepts/       three design-system concepts + live specimen
+  figma-prompt.md        draft prompt for generating the design in Figma
 ```
 
 ## Before you deploy
@@ -24,9 +29,8 @@ PLACEHOLDERS.md    every [[ ]] gap in the copy, listed
 1. Open `PLACEHOLDERS.md` and fill in (or decide to leave) every item.
    Search the HTML for `[[` to find each one in context.
 2. Replace `og.png` with real 1200×630 artwork.
-3. If you add a portrait photo, replace the `.monogram` block in the
-   About section of `index.html` with an `<img>` and delete the
-   placeholder caption.
+3. Add the P2000 OS screenshots (same-origin images only — see CSP in
+   `_headers`).
 
 ## Deploying
 

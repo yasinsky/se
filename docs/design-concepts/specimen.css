@@ -1,0 +1,184 @@
+/* Component set shared by all three concepts. Reads tokens.css only.
+   Concept-specific structure lives at the bottom, scoped by [data-concept]. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); background-image: var(--grid-bg);
+  color: var(--ink); font-family: var(--f-body); font-size: var(--body);
+  line-height: 1.55; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.wrap { max-width: var(--max-w); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---- Specimen chrome (not part of the design) ---- */
+.switcher {
+  position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center; padding: 10px var(--gutter);
+  background: #1b1b1b; color: #eee; font: 13px/1.2 var(--mono);
+}
+.switcher button {
+  font: inherit; color: inherit; background: none; border: 1px solid #555;
+  padding: 6px 10px; cursor: pointer;
+}
+.switcher button[aria-pressed="true"] { background: #eee; color: #111; border-color: #eee; }
+.switcher .note { margin-left: auto; opacity: 0.7; }
+
+/* ---- Label / eyebrow / index ---- */
+.label {
+  font-family: var(--f-label); font-size: var(--label);
+  letter-spacing: var(--label-tracking); text-transform: var(--label-case);
+  color: var(--muted);
+}
+
+/* ---- Header ---- */
+.hdr { border-bottom: var(--rule-w) solid var(--rule); }
+.hdr .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; flex-wrap: wrap; }
+.brand-name { font-family: var(--f-display); font-weight: var(--display-weight); font-size: 1.45rem; letter-spacing: var(--display-tracking); line-height: 1; text-decoration: none; }
+.brand { text-decoration: none; }
+.brand .label { display: block; margin-top: 6px; }
+.nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font-size: 0.95rem; flex-wrap: wrap; }
+.nav a:not(.btn) { text-decoration: none; color: var(--muted); }
+.nav a:not(.btn):hover { color: var(--ink); }
+
+/* ---- Button (the only CTA) ---- */
+.btn {
+  display: inline-block; background: var(--btn-bg); color: var(--btn-fg);
+  font-family: var(--f-label); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+  padding: 14px 22px; border-radius: var(--radius);
+}
+.btn:hover { opacity: 0.88; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---- Headlines ---- */
+.h1, .h2 {
+  font-family: var(--f-display); font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking); line-height: var(--display-leading);
+}
+.h1 { font-size: var(--h1); max-width: 15ch; }
+.h2 { font-size: var(--h2); max-width: 20ch; }
+.h1 em, .h2 em { font-style: var(--accent-style); color: var(--accent); font-weight: inherit; }
+.h3 { font-family: var(--f-display); font-weight: var(--display-weight); font-size: var(--h3); letter-spacing: calc(var(--display-tracking) / 2); line-height: 1.2; }
+.lede { color: var(--muted); max-width: 54ch; font-size: 1.08em; }
+
+/* ---- Hero ---- */
+.hero .wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--s-8); padding-block: var(--s-9); align-items: start; }
+.hero .label { margin-bottom: var(--s-5); }
+.hero .h1 { margin-bottom: var(--s-6); }
+.hero .lede { margin-bottom: var(--s-6); }
+.portrait { aspect-ratio: 4 / 5; background: var(--surface); border: var(--frame-border); display: grid; place-items: center; color: var(--muted); font-family: var(--f-label); font-size: 12px; }
+.portrait-cap { display: flex; justify-content: space-between; margin-top: var(--s-3); }
+
+/* ---- Section ---- */
+.sec { border-top: var(--rule-w) solid var(--rule); }
+.sec > .wrap { display: grid; grid-template-columns: 1fr 3fr; gap: var(--s-7); padding-block: var(--s-9); }
+.sec .h2 { margin-bottom: var(--s-7); }
+
+/* ---- Status chip ---- */
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-label); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 9px; border: 1px solid currentColor; border-radius: var(--radius);
+}
+.chip[data-status="running"] { color: var(--st-running); }
+.chip[data-status="learned"] { color: var(--st-learned); }
+.chip[data-status="paused"] { color: var(--st-paused); }
+
+/* ---- Experiment entry ---- */
+.exp { border-top: var(--rule-w) solid var(--rule); padding-block: var(--s-6); display: grid; grid-template-columns: 11rem 1fr; gap: var(--s-5); }
+.exp:last-child { border-bottom: var(--rule-w) solid var(--rule); }
+.exp-meta { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; }
+.exp .h3 { margin-bottom: var(--s-4); }
+.exp dl { margin: 0; display: grid; grid-template-columns: 7rem 1fr; gap: var(--s-2) var(--s-4); }
+.exp dt { font-family: var(--f-label); font-size: var(--label); letter-spacing: var(--label-tracking); text-transform: var(--label-case); color: var(--muted); padding-top: 3px; }
+.exp dd { margin: 0; }
+
+/* ---- Build card ---- */
+.builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-6); }
+.build { background: var(--surface); border: var(--frame-border); border-radius: var(--radius); display: flex; flex-direction: column; }
+.shot { aspect-ratio: 16 / 10; border-bottom: var(--frame-border); background:
+  linear-gradient(var(--rule), var(--rule)) 8% 18% / 40% 6px no-repeat,
+  linear-gradient(var(--rule), var(--rule)) 8% 32% / 70% 4px no-repeat,
+  linear-gradient(var(--rule), var(--rule)) 8% 42% / 62% 4px no-repeat,
+  linear-gradient(var(--accent), var(--accent)) 8% 70% / 22% 30% no-repeat,
+  linear-gradient(var(--rule), var(--rule)) 40% 70% / 22% 30% no-repeat,
+  linear-gradient(var(--rule), var(--rule)) 72% 70% / 22% 30% no-repeat,
+  var(--bg); position: relative; }
+.shot::after { content: "screenshot"; position: absolute; right: 10px; bottom: 8px; font: 11px var(--mono); color: var(--muted); }
+.build-body { padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
+.build p { color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-2); }
+
+/* ---- Metric card (outside P2000 OS) ---- */
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--rule-w) solid var(--rule); }
+.metric { padding: var(--s-6) var(--s-5) var(--s-6) 0; border-bottom: var(--rule-w) solid var(--rule); }
+.metric-n { font-family: var(--f-display); font-weight: var(--display-weight); font-size: var(--metric); letter-spacing: var(--display-tracking); line-height: 1; color: var(--accent); margin-bottom: var(--s-4); }
+.metric .h3 { margin-bottom: var(--s-2); }
+.metric p:not(.metric-n) { color: var(--muted); font-size: 0.92em; }
+
+/* ---- About: narrative + facts sidebar ---- */
+.about { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--s-8); }
+.about-copy p { margin-bottom: 1em; max-width: 58ch; }
+.side { border-left: var(--rule-w) solid var(--rule); padding-left: var(--s-6); display: flex; flex-direction: column; gap: var(--s-6); }
+.side .label { margin-bottom: var(--s-3); display: block; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.tag { font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); border-radius: var(--radius); }
+.rows li { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: 9px; border-bottom: 1px solid var(--rule); }
+.rows li span:last-child { color: var(--muted); font-size: 0.9em; }
+
+/* ---- Consultation ---- */
+.sec.consult > .wrap { display: block; padding-block: var(--s-10); }
+.consult .h2 { margin-block: var(--s-4) var(--s-5); }
+.consult .lede { margin-bottom: var(--s-6); }
+.consult .alt { margin-top: var(--s-5); color: var(--muted); font-size: 0.9em; }
+
+/* ---- Footer ---- */
+.ftr { border-top: var(--rule-w) solid var(--rule); }
+.ftr .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-4); padding-block: var(--s-6); }
+
+/* ==========================================================================
+   Concept-specific structure
+   ========================================================================== */
+
+/* A — dated log: date column is the anchor; chips are quiet text. */
+[data-concept="a"] .chip { border: 0; padding: 0; }
+[data-concept="a"] .chip::before { content: "●"; font-size: 8px; }
+
+/* B — console: panels, status dots, bracketed section indices. */
+[data-concept="b"] .sec-head .label::before { content: "~/"; color: var(--accent); }
+[data-concept="b"] .exp { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s-5); margin-bottom: var(--s-4); }
+[data-concept="b"] .chip { border: 0; padding: 0; }
+[data-concept="b"] .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+[data-concept="b"] .shot { border-bottom: 1px solid var(--rule); }
+[data-concept="b"] .shot::before { content: "● ● ●"; position: absolute; left: 10px; top: 6px; font: 9px var(--mono); color: var(--muted); letter-spacing: 2px; }
+[data-concept="b"] .metric { padding-left: var(--s-4); border-left: 1px solid var(--rule); }
+
+/* C — Swiss: numbered rows, no boxes, section title as a huge index. */
+[data-concept="c"] .sec > .wrap { grid-template-columns: 1fr; }
+[data-concept="c"] .exp { grid-template-columns: 3rem 10rem 1fr; counter-increment: exp; }
+[data-concept="c"] .exps { counter-reset: exp; }
+[data-concept="c"] .exp::before { content: counter(exp, decimal-leading-zero); font-weight: 500; }
+[data-concept="c"] .chip { border: 0; padding: 0; letter-spacing: 0; text-transform: none; font-size: 13px; }
+[data-concept="c"] .build { background: none; }
+[data-concept="c"] .build-body { padding-inline: 0; }
+[data-concept="c"] .metric-n { color: var(--ink); }
+[data-concept="c"] .metric:first-child .metric-n { color: var(--accent); }
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .hero .wrap, .sec > .wrap, .about { grid-template-columns: 1fr; }
+  .hero .wrap { gap: var(--s-6); padding-block: var(--s-8); }
+  .portrait { max-width: 260px; }
+  .builds, .metrics { grid-template-columns: 1fr; }
+  .exp, [data-concept="c"] .exp { grid-template-columns: 1fr; }
+  [data-concept="c"] .exp::before { display: none; }
+  .exp dl { grid-template-columns: 1fr; gap: 2px; }
+  .exp dd { margin-bottom: var(--s-3); }
+  .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: var(--s-6); }
+  .sec > .wrap { padding-block: var(--s-8); gap: var(--s-4); }
+}
