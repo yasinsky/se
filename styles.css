@@ -206,7 +206,7 @@ table { border-collapse: collapse; width: 100%; }
   overflow: hidden;
 }
 .hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 26vw, 300px);
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 25vw, 300px);
   gap: clamp(24px, 5vw, 64px); align-items: end;
 }
 .hero-copy { padding-bottom: var(--section-pad); }
