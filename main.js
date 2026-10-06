@@ -95,25 +95,4 @@
     dialog.querySelector(".book-close").addEventListener("click", function () { dialog.close(); });
     dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
   }
-
-  /* ---- Problems carousel ---- */
-  var track = document.querySelector(".carousel-track");
-  if (track) {
-    var slides = track.children;
-    var count = document.querySelector(".carousel-count");
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-    var current = function () {
-      var w = slides[0].getBoundingClientRect().width + 16;
-      return Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / w)));
-    };
-    track.addEventListener("scroll", function () {
-      count.textContent = pad(current() + 1) + " / " + slides.length;
-    }, { passive: true });
-    document.querySelectorAll(".carousel-btn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var i = Math.min(slides.length - 1, Math.max(0, current() + Number(b.getAttribute("data-dir"))));
-        track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
-      });
-    });
-  }
 })();
