@@ -36,6 +36,6 @@ reasoning: `docs/content-hierarchy.md`.
 
 ## Confirm
 
-- Email `yasinsky@me.com` and LinkedIn `https://www.linkedin.com/in/dmyasinsky`
+- LinkedIn `https://www.linkedin.com/in/dmyasinsky`
   are the ones you want public.
 - **og.png** is still a placeholder — replace with real 1200×630 artwork.
