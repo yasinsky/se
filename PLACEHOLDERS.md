@@ -13,7 +13,7 @@ reasoning: `docs/content-hierarchy.md`.
   nothing learned reads as a to-do list; keep at least one finished entry.
 - **pmm.zone** — shown as "Coming soon". Switch to a link once it is live.
 
-## Built with P2000 OS
+## Built with PMM OS
 
 - `[[screenshot — Market Signals, sanitised]]`
 - `[[screenshot — AI Reasoning Router, sanitised]]`
