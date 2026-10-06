@@ -11,7 +11,7 @@ and switch concepts / light-dark from the top bar. Deep links:
 - `specimen.css` — the shared component set, reading tokens only. The small
   concept-specific sections at the bottom are the *structural* differences.
 - Fonts: only the self-hosted families already in `/fonts` (Newsreader,
-  Inter Tight, JetBrains Mono). No new assets; CSP-compatible.
+  Inter, JetBrains Mono). No new assets; CSP-compatible.
 - This folder is excluded from deploy via `.assetsignore`.
 
 ## Component inventory (same in every concept)
@@ -33,7 +33,7 @@ and switch concepts / light-dark from the top bar. Deep links:
 ## A — Lab notebook
 
 The current site, sharpened. Newsreader display with one italic accent word,
-Inter Tight body, JetBrains Mono for labels, dates and facts. Label-left /
+Inter body, JetBrains Mono for labels, dates and facts. Label-left /
 content-right sections. Experiments read as dated log entries.
 
 | Token | Light | Dark |
@@ -72,7 +72,7 @@ site; the marketing half of the profile has to be carried by the copy.
 
 ## C — Swiss index
 
-The purest restraint. Inter Tight only, very tight display tracking, huge
+The purest restraint. Inter only, very tight display tracking, huge
 type, numbered rows, no boxes, near-monochrome with one red.
 
 | Token | Light | Dark |
@@ -82,7 +82,7 @@ type, numbered rows, no boxes, near-monochrome with one red.
 | rule | `#E2E2E2` | `#262626` |
 | accent | `#C8241A` | `#FF5A45` |
 | status | running = accent, learned = ink, paused = grey | |
-| display | Inter Tight 500, −0.045em, h1 clamp(2.8→6.4rem) | |
+| display | Inter 500, −0.045em, h1 clamp(2.8→6.4rem) | |
 | radius | 0 | |
 
 **Pick it if** you want the site to disappear behind the work and read as
@@ -92,7 +92,8 @@ needs good P2000 OS captures.
 ## Decision
 
 **Chosen: A · Lab notebook** (2026-09-25). The final Figma prompt with A's
-tokens and the live copy is in `../figma-prompt.md`.
+tokens and the live copy is in `../figma-prompt.md`. Generated Figma file:
+https://www.figma.com/design/ikFkMMfQhXRTWlgeXOtnSw
 
 Original recommendation: **A** for a PMM role search (it signals a writer and strategist first), with
 **B's screenshot frames and status dots** borrowed for the P2000 OS section

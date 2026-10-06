@@ -5,6 +5,16 @@ live copy from `index.html`, so the frames can be implemented without
 rewriting text. Markers in `[[...]]` are real gaps (see `PLACEHOLDERS.md`):
 keep them visible as placeholder text and don't invent content for them.
 
+**Generated file (2026-10-06):** https://www.figma.com/design/ikFkMMfQhXRTWlgeXOtnSw
+- *Components* page: Button, Nav link, Status chip, Section label, Tag chip,
+  Row item, Experiment entry (Type × Device), Build card, Metric cell,
+  Portrait, Header (Desktop / Mobile closed / Mobile open).
+- *Pages* page: Desktop 1280 Light/Dark, Tablet 768 Light, Mobile 360
+  Light/Dark, Mobile 360 Menu open.
+- Variables: `Color` (Light/Dark, 10 tokens), `Spacing` (4–144, radius);
+  21 text styles. Body font is **Inter** (Inter Tight isn't available in
+  Figma, so the site switched to Inter too).
+
 Token source: `design-concepts/tokens.css` → `[data-concept="a"]`.
 Live reference: `design-concepts/index.html?concept=a`.
 
@@ -56,7 +66,7 @@ Light and Dark:
 
 Every text/background pair must meet WCAG AA in both modes.
 
-Typography (fonts: Newsreader, Inter Tight, JetBrains Mono; no others):
+Typography (fonts: Newsreader, Inter, JetBrains Mono; no others):
 
   style           font / weight           desktop   mobile   line   tracking
   display/h1      Newsreader 500          80px      42px     1.02   -2%
@@ -64,9 +74,9 @@ Typography (fonts: Newsreader, Inter Tight, JetBrains Mono; no others):
   display/h3      Newsreader 500          22px      20px     1.2    -1%
   accent word     Newsreader 400 Italic   (inherits h1/h2 size), color accent
   metric          Newsreader 500          56px      40px     1.0    -2%
-  body/lg         Inter Tight 400         20px      18px     1.55   0
-  body            Inter Tight 400         19px      17px     1.55   0
-  body/sm         Inter Tight 400         15px      15px     1.5    0
+  body/lg         Inter 400               20px      18px     1.55   0
+  body            Inter 400               19px      17px     1.55   0
+  body/sm         Inter 400               15px      15px     1.5    0
   label           JetBrains Mono 500      12px      12px     1.3    +14%, UPPERCASE
   label/sm        JetBrains Mono 500      11px      11px     1.3    +10%, UPPERCASE
   button          JetBrains Mono 500      13px      13px     1      +8%, UPPERCASE
