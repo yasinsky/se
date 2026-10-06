@@ -202,8 +202,19 @@ table { border-collapse: collapse; width: 100%; }
 /* ---- Hero ---- */
 .hero {
   padding-top: clamp(72px, 14vw, 160px);
-  padding-bottom: var(--section-pad);
   border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 26vw, 300px);
+  gap: clamp(24px, 5vw, 64px); align-items: end;
+}
+.hero-copy { padding-bottom: var(--section-pad); }
+.hero-portrait { width: 100%; height: auto; }
+@media (max-width: 720px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 0; }
+  .hero-portrait { width: 200px; justify-self: end; margin-top: -8px; }
+  .hero-copy { padding-bottom: 32px; }
 }
 .eyebrow {
   font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
