@@ -56,20 +56,20 @@ Light and Dark:
 
 Every text/background pair must meet WCAG AA in both modes.
 
-Typography (fonts: Newsreader, Inter Tight, JetBrains Mono; no others):
+Typography (font: Inter Tight; no others):
 
   style           font / weight           desktop   mobile   line   tracking
-  display/h1      Newsreader 500          80px      42px     1.02   -2%
-  display/h2      Newsreader 500          48px      32px     1.05   -2%
-  display/h3      Newsreader 500          22px      20px     1.2    -1%
-  accent word     Newsreader 400 Italic   (inherits h1/h2 size), color accent
-  metric          Newsreader 500          56px      40px     1.0    -2%
+  display/h1      Inter Tight 500         80px      42px     1.02   -2%
+  display/h2      Inter Tight 500         48px      32px     1.05   -2%
+  display/h3      Inter Tight 500         22px      20px     1.2    -1%
+  accent word     Inter Tight 500         (inherits h1/h2 size), color accent
+  metric          Inter Tight 500         56px      40px     1.0    -2%
   body/lg         Inter Tight 400         20px      18px     1.55   0
   body            Inter Tight 400         19px      17px     1.55   0
   body/sm         Inter Tight 400         15px      15px     1.5    0
-  label           JetBrains Mono 500      12px      12px     1.3    +14%, UPPERCASE
-  label/sm        JetBrains Mono 500      11px      11px     1.3    +10%, UPPERCASE
-  button          JetBrains Mono 500      13px      13px     1      +8%, UPPERCASE
+  label           Inter Tight 500         12px      12px     1.3    +14%, UPPERCASE
+  label/sm        Inter Tight 500         11px      11px     1.3    +10%, UPPERCASE
+  button          Inter Tight 500         13px      13px     1      +8%, UPPERCASE
 
 Spacing scale (4px base): 4, 8, 12, 16, 24, 32, 48, 64, 96, 144.
 Layout: max content width 1160px; gutter 40px desktop, 24px tablet, 16px
@@ -229,8 +229,8 @@ to the variables and styles above.
 ────────────────────────────────────────
 - One CTA label only: "Request a consultation". No secondary or ghost
   buttons, no "Learn more" links.
-- At most one accent word per headline, set in Newsreader Italic in the
-  accent color. Never in body text.
+- At most one accent word per headline, set in Inter Tight 500 in the accent
+  color. Never in body text.
 - No stock imagery, no illustrations, no decorative icons, no gradients,
   no shadows, no rounded corners.
 - Status is always color + text, never color alone.

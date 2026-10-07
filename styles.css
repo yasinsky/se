@@ -5,34 +5,6 @@
 
 /* ---- Fonts (self-hosted woff2 subsets, SIL OFL) ---- */
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-400-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: "Inter Tight";
   src: url("/fonts/inter-tight-400.woff2") format("woff2");
   font-weight: 400;
@@ -46,21 +18,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ---- Tokens ---- */
 :root {
   --bg: #F6F4EF;
@@ -70,9 +27,9 @@
   --accent: #C8481F; /* darkened from brief's #E4572E for AA on light bg */
   --surface: #FFFFFF;
 
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Inter Tight", -apple-system, "Segoe UI", sans-serif;
   --font-body: "Inter Tight", -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: "Inter Tight", -apple-system, "Segoe UI", sans-serif;
 
   --max-w: 1120px;
   --gutter: 24px;
@@ -349,7 +306,7 @@ table { border-collapse: collapse; width: 100%; }
 /* ---- Footer ---- */
 .site-footer { padding-block: 48px; }
 .footer-inner {
-  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
   font-size: 0.85rem; color: var(--muted);
 }
 .footer-col p { margin: 0 0 6px; }

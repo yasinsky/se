@@ -10,8 +10,8 @@ and switch concepts / light-dark from the top bar. Deep links:
   mode override. Pick one block and it becomes the site's `:root`.
 - `specimen.css` — the shared component set, reading tokens only. The small
   concept-specific sections at the bottom are the *structural* differences.
-- Fonts: only the self-hosted families already in `/fonts` (Newsreader,
-  Inter Tight, JetBrains Mono). No new assets; CSP-compatible.
+- Fonts: only the self-hosted Inter Tight family in `/fonts`. No new assets;
+  CSP-compatible.
 - This folder is excluded from deploy via `.assetsignore`.
 
 ## Component inventory (same in every concept)
@@ -32,9 +32,8 @@ and switch concepts / light-dark from the top bar. Deep links:
 
 ## A — Lab notebook
 
-The current site, sharpened. Newsreader display with one italic accent word,
-Inter Tight body, JetBrains Mono for labels, dates and facts. Label-left /
-content-right sections. Experiments read as dated log entries.
+The current site, sharpened. Inter Tight throughout, with one accent word.
+Label-left / content-right sections. Experiments read as dated log entries.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -43,7 +42,7 @@ content-right sections. Experiments read as dated log entries.
 | rule | `#D3D7D0` | `#2A2E31` |
 | accent | `#2B4A8C` ink blue | `#93AAE6` |
 | status running / learned / paused | accent / `#3C6B3F` / `#7A6A45` | lighter tints |
-| display | Newsreader 500, −0.02em, h1 clamp(2.6→5.2rem) | |
+| display | Inter Tight 500, −0.02em, h1 clamp(2.6→5.2rem) | |
 | radius | 0 | |
 
 **Pick it if** you want the warmth and credibility of editorial type. **Risk:**
@@ -63,7 +62,7 @@ green signal accent.
 | rule | `#242A26` | `#DADFD8` |
 | accent | `#7BE0A0` signal green | `#11703F` |
 | status running / learned / paused | green / `#8FB8FF` / `#E8C06A` | darker equivalents |
-| display | JetBrains Mono 500, −0.03em, h1 clamp(2.1→4.2rem) | |
+| display | Inter Tight 500, −0.03em, h1 clamp(2.1→4.2rem) | |
 | radius | 3px | |
 
 **Pick it if** the AI-builder / operator story is the lead and the target
