@@ -277,8 +277,8 @@ table { border-collapse: collapse; width: 100%; }
 }
 .cv-tags li:has(button) { padding: 0; }
 .cv-tags button {
-  display: block; font: inherit; color: inherit; background: none; border: 0; border-radius: 0;
-  padding: var(--s-4) var(--s-12); cursor: pointer;
+  display: block; font: inherit; font-size: 14px; color: inherit; background: none; border: 0; border-radius: 0;
+  padding: 2px var(--s-8); cursor: pointer;
 }
 .cv-tags li:has(button:hover) { background: color-mix(in srgb, var(--g) 20%, var(--bg)); }
 .cv-tags li.is-related { background: color-mix(in srgb, var(--g) 32%, var(--bg)); }
@@ -319,6 +319,21 @@ table { border-collapse: collapse; width: 100%; }
   .cv-years { grid-column: 2; text-align: left; }
   .cv-who h3 { font-size: 22px; }
   .cv-tagline { font-size: 18px; }
+}
+
+/* Mobile: legend collapsed behind one button */
+.skills-toggle { display: none; }
+@media (max-width: 860px) {
+  .skills-toggle {
+    display: block; font: 500 16px/1.2 var(--font); padding: var(--s-8) var(--s-16); cursor: pointer; border-radius: 0;
+    background: transparent; color: var(--ink); border: 1px solid var(--ink); text-align: left;
+  }
+  .skills-toggle::after { content: " \25BE"; }
+  .skills-toggle[aria-expanded="true"]::after { content: " \25B4"; }
+  .skills-toggle.is-active { background: var(--g, var(--ink)); color: var(--bg); border-color: var(--g, var(--ink)); }
+  .skills-toggle.is-active::after { content: " \00d7"; }
+  .skills-legend:not(.is-open) { display: none; }
+  .skills-legend { margin-top: calc(-1 * var(--s-24)); }
 }
 
 /* Category hint shown in the label column while hovering a chip */

@@ -205,6 +205,37 @@
       }
     });
 
+    /* mobile: legend sits behind a toggle button that doubles as the active-filter tag */
+    var toggle = cv.querySelector(".skills-toggle");
+    function syncToggle() {
+      if (!toggle) return;
+      if (active) {
+        var c = chipsFor(active.attr, active.key, legend)[0];
+        toggle.textContent = active.key;
+        toggle.setAttribute("data-group", c ? c.parentNode.getAttribute("data-group") : "");
+        toggle.classList.add("is-active");
+      } else {
+        toggle.textContent = "Filter by skill or tool";
+        toggle.removeAttribute("data-group");
+        toggle.classList.remove("is-active");
+      }
+    }
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        if (active) { setActive(null); updateTip(); syncToggle(); return; }
+        var open = legend.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      legend.addEventListener("click", function (e) {
+        if (!e.target.closest(".cv-tags button")) return;
+        legend.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+      cv.addEventListener("click", function () { setTimeout(syncToggle, 0); });
+      document.addEventListener("keydown", function () { setTimeout(syncToggle, 0); });
+      cv.addEventListener("dblclick", function () { setTimeout(syncToggle, 0); });
+    }
+
     /* ---- compact sticky bar: category buttons open a chip panel ---- */
     var syncBar = function () {};
     var bar = document.getElementById("skills-bar");
