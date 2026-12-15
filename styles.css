@@ -376,11 +376,7 @@ table { border-collapse: collapse; width: 100%; }
   .cv-role .cv-tags {
     position: sticky; top: calc(72px + var(--legend-h, 0px) + var(--head-h, 0px)); z-index: 2;
     background: var(--bg); padding-block: var(--s-8); margin-block: calc(-1 * var(--s-8)); gap: 4px;
-    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; width: 100%; min-width: 0;
   }
-  .cv-role .cv-tags::-webkit-scrollbar { display: none; }
-  .cv-role .cv-tags li { flex: none; }
-  .cv-role .cv-tags.is-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
   .cv-role .cv-tags button { font-size: 13px; padding: 1px 7px; }
   .cv-head { position: sticky; top: calc(72px + var(--legend-h, 0px)); z-index: 3; background: var(--bg); padding-block: var(--s-8); margin-block: calc(-1 * var(--s-8)); }
 }
