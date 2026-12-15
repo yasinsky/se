@@ -287,7 +287,7 @@ table { border-collapse: collapse; width: 100%; }
   background: color-mix(in srgb, var(--g) 14%, transparent);
   box-shadow: inset 2px 0 0 var(--g); color: var(--ink);
 }
-.cv-bullets li[data-id] { scroll-margin-top: calc(72px + var(--legend-h, 0px) + var(--head-h, 0px) + var(--chips-h, 0px) + 24px); transition: background-color 0.15s ease, opacity 0.15s ease; }
+.cv-bullets li[data-id] { scroll-margin-top: calc(var(--site-h, 72px) + var(--legend-h, 0px) + var(--head-h, 0px) + var(--chips-h, 0px) + 24px); transition: background-color 0.15s ease, opacity 0.15s ease; }
 .is-filtering .cv-bullets li:not(.is-match) { opacity: 0.55; }
 .cv-bullets li[data-id]:hover { background: color-mix(in srgb, var(--muted) 10%, transparent); }
 .cv-now { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-left: var(--s-8); }
@@ -337,7 +337,7 @@ table { border-collapse: collapse; width: 100%; }
 @media (min-width: 861px) {
   .section-side { position: relative; }
   .skills-tip {
-    display: block; position: sticky; top: calc(72px + var(--legend-h, 0px) + var(--head-h, 0px) + 4px);
+    display: block; position: sticky; top: calc(var(--site-h, 72px) + var(--legend-h, 0px) + var(--head-h, 0px) + 4px);
     opacity: 0; transition: opacity 0.15s ease; pointer-events: none;
   }
   .skills-tip.is-on { opacity: 1; }
@@ -360,8 +360,8 @@ table { border-collapse: collapse; width: 100%; }
 
 /* Compact sticky bar (desktop): category buttons that open a chip panel; company header sticks below it */
 .skills-bar { display: none; }
-@media (min-width: 861px) and (min-height: 640px) {
-  .skills-bar { display: block; position: sticky; top: 72px; z-index: 6; width: 100%; height: 0; margin-top: calc(-1 * var(--s-48)); }
+@media (min-width: 768px) and (min-height: 640px) {
+  .skills-bar { display: block; position: sticky; top: var(--site-h, 72px); z-index: 6; width: 100%; height: 0; margin-top: calc(-1 * var(--s-48)); }
   .skills-bar-inner {
     position: absolute; top: 0; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--rule);
     padding-block: var(--s-8); display: flex; align-items: center; gap: var(--s-8); flex-wrap: nowrap;
@@ -386,11 +386,11 @@ table { border-collapse: collapse; width: 100%; }
   .skills-bar-panel .cv-tags[hidden] { display: none; }
   .skills-bar-panel .cv-tags button { font-size: 13px; padding: 2px 8px; }
   .cv-role .cv-tags {
-    position: sticky; top: calc(72px + var(--legend-h, 0px) + var(--head-h, 0px)); z-index: 2;
+    position: sticky; top: calc(var(--site-h, 72px) + var(--legend-h, 0px) + var(--head-h, 0px)); z-index: 2;
     background: var(--bg); padding-block: var(--s-8); margin-block: calc(-1 * var(--s-8)); gap: 4px;
   }
   .cv-role .cv-tags button { font-size: 13px; padding: 1px 7px; }
-  .cv-head { position: sticky; top: calc(72px + var(--legend-h, 0px)); z-index: 3; background: var(--bg); padding-block: var(--s-8); margin-block: calc(-1 * var(--s-8)); }
+  .cv-head { position: sticky; top: calc(var(--site-h, 72px) + var(--legend-h, 0px)); z-index: 3; background: var(--bg); padding-block: var(--s-8); margin-block: calc(-1 * var(--s-8)); }
 }
 
 /* ---- Contact ---- */

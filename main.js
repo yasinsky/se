@@ -235,10 +235,16 @@
       ul.parentNode.insertBefore(more, ul.nextSibling);
     });
 
+    /* sticky offsets follow the real site-header height (it differs between desktop and tablet) */
+    var siteHeader = document.querySelector("header");
+    function setSiteH() { if (siteHeader) cv.style.setProperty("--site-h", siteHeader.offsetHeight + "px"); }
+    setSiteH();
+    window.addEventListener("resize", setSiteH);
+
     /* ---- compact sticky bar: category buttons open a chip panel ---- */
     var syncBar = function () {};
     var bar = document.getElementById("skills-bar");
-    var deskMQ = window.matchMedia("(min-width: 861px) and (min-height: 640px)");
+    var deskMQ = window.matchMedia("(min-width: 768px) and (min-height: 640px)");
     if (bar) {
       var inner = document.createElement("div");
       inner.className = "skills-bar-inner";
