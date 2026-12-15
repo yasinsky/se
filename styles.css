@@ -287,7 +287,7 @@ table { border-collapse: collapse; width: 100%; }
   background: color-mix(in srgb, var(--g) 14%, transparent);
   box-shadow: inset 2px 0 0 var(--g); color: var(--ink);
 }
-.cv-bullets li[data-id] { scroll-margin-top: calc(72px + var(--legend-h, 0px) + var(--head-h, 0px) + 24px); padding-block: 2px; transition: background-color 0.15s ease, opacity 0.15s ease; }
+.cv-bullets li[data-id] { scroll-margin-top: calc(72px + var(--legend-h, 0px) + var(--head-h, 0px) + 24px); transition: background-color 0.15s ease, opacity 0.15s ease; }
 .is-filtering .cv-bullets li:not(.is-match) { opacity: 0.55; }
 .cv-bullets li[data-id]:hover { background: color-mix(in srgb, var(--muted) 10%, transparent); }
 .cv-now { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-left: var(--s-8); }
@@ -311,8 +311,8 @@ table { border-collapse: collapse; width: 100%; }
 .cv-more[open] summary::before { content: "\2212"; }
 .cv-more summary:hover { color: var(--ink); }
 .cv-bullets { margin-top: var(--s-16); display: flex; flex-direction: column; gap: var(--s-8); max-width: 70ch; }
-.cv-bullets li { font-size: 18px; line-height: 1.35; color: var(--muted); padding-left: var(--s-16); position: relative; }
-.cv-bullets li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 1px; background: var(--muted); }
+.cv-bullets li { font-size: 18px; line-height: 1.35; color: var(--muted); padding: 2px 8px 2px 24px; margin-inline: -8px; position: relative; }
+.cv-bullets li::before { content: ""; position: absolute; left: 8px; top: 0.95em; width: 6px; height: 1px; background: var(--muted); }
 @media (max-width: 720px) {
   .cv-head { grid-template-columns: 32px minmax(0, 1fr); row-gap: var(--s-4); }
   .cv-years { grid-column: 2; text-align: left; }
@@ -325,10 +325,11 @@ table { border-collapse: collapse; width: 100%; }
 @media (min-width: 861px) {
   .section-side { position: relative; }
   .skills-tip {
-    display: block; position: sticky; top: calc(72px + var(--legend-h, 0px) + 16px); margin-top: var(--s-48);
+    display: block; position: fixed; top: 0; left: 0; z-index: 4;
     opacity: 0; transition: opacity 0.15s ease; pointer-events: none;
   }
   .skills-tip.is-on { opacity: 1; }
+  .skills-tip.is-out { opacity: 0 !important; }
   .skills-tip p { margin: 0; font-size: 14px; line-height: 1.3; }
   .skills-tip-name { font-size: 18px !important; font-weight: 500; line-height: 1.2 !important; color: var(--g, var(--ink)); }
   .skills-tip-name:empty { display: none; }

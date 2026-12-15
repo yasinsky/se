@@ -148,6 +148,40 @@
     var catNames = { pmm: "Product marketing", crm: "Growth & lifecycle", build: "Building & operations", tool: "Tools" };
     var hoverGroup = null, hoverBtn = null;
 
+    function placeTip() {
+      if (!tip || !deskMQ.matches) return;
+      var side = tip.parentNode.getBoundingClientRect();
+      var lh = parseFloat(cv.style.getPropertyValue("--legend-h")) || 0;
+      var hh = parseFloat(cv.style.getPropertyValue("--head-h")) || 0;
+      var stack = 72 + lh + hh;
+      var hoverIsActive = !!active && !!hoverBtn && hoverBtn.getAttribute(active.attr) === active.key;
+      var top = stack + 16;
+      if (hoverBtn && !hoverIsActive) {
+        top = hoverBtn.getBoundingClientRect().top;
+      } else if (active) {
+        var ms = cv.querySelectorAll(".cv-bullets li.is-match");
+        for (var i = 0; i < ms.length; i++) {
+          if (!ms[i].offsetParent) continue;
+          var r = ms[i].getBoundingClientRect();
+          if (r.bottom > stack + 8 && r.top < window.innerHeight - 60) { top = Math.max(r.top, stack + 8); break; }
+        }
+      }
+      top = Math.min(Math.max(top, 84), window.innerHeight - 90);
+      var cr = cv.getBoundingClientRect();
+      tip.classList.toggle("is-out", cr.bottom < stack || cr.top > window.innerHeight * 0.85);
+      tip.style.left = side.left + "px";
+      tip.style.width = side.width + "px";
+      tip.style.top = top + "px";
+    }
+    var placing = false;
+    function schedulePlace() {
+      if (placing) return;
+      placing = true;
+      window.requestAnimationFrame(function () { placing = false; placeTip(); });
+    }
+    window.addEventListener("scroll", schedulePlace, { passive: true });
+    window.addEventListener("resize", schedulePlace);
+
     function updateTip() {
       if (!tip) return;
       var hoverIsActive = !!active && !!hoverBtn && hoverBtn.getAttribute(active.attr) === active.key;
@@ -169,6 +203,7 @@
       } else {
         tip.classList.remove("is-on");
       }
+      placeTip();
     }
     function showTip(e) {
       var btn = e.target.closest && e.target.closest(".cv-tags button");
