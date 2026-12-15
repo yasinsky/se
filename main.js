@@ -205,6 +205,47 @@
       }
     });
 
+    /* mobile: show only each role's top chips (most-used skills); the rest sit behind "+N more" */
+    var TOP_N = 4;
+    cv.querySelectorAll(".cv-role").forEach(function (role) {
+      var ul = role.querySelector(".cv-tags");
+      if (!ul) return;
+      var counts = {};
+      role.querySelectorAll(".cv-bullets li[data-skills]").forEach(function (li) {
+        li.getAttribute("data-skills").split("|").forEach(function (k) { if (k) counts[k] = (counts[k] || 0) + 1; });
+      });
+      var items = Array.prototype.slice.call(ul.children);
+      if (items.length <= TOP_N + 1) return;
+      var ranked = items.slice().sort(function (a, b) {
+        var ca = counts[a.firstElementChild.getAttribute("data-skill")] || 0;
+        var cb = counts[b.firstElementChild.getAttribute("data-skill")] || 0;
+        return cb - ca || items.indexOf(a) - items.indexOf(b);
+      });
+      ranked.slice(TOP_N).forEach(function (li) { li.setAttribute("data-extra", ""); });
+      var hidden = items.length - TOP_N;
+      var more = document.createElement("button");
+      more.type = "button"; more.className = "cv-chips-more";
+      more.textContent = "+" + hidden + " more skills";
+      more.setAttribute("aria-expanded", "false");
+      more.addEventListener("click", function () {
+        var ex = ul.classList.toggle("is-expanded");
+        more.textContent = ex ? "Show fewer" : "+" + hidden + " more skills";
+        more.setAttribute("aria-expanded", ex ? "true" : "false");
+      });
+      ul.parentNode.insertBefore(more, ul.nextSibling);
+    });
+
+    /* mobile: bottom bar in the full list jumps to the work experience */
+    var jump = cv.querySelector(".skills-jump");
+    if (jump) jump.addEventListener("click", function () {
+      legend.classList.remove("is-open");
+      var tg = cv.querySelector(".skills-toggle");
+      if (tg) tg.setAttribute("aria-expanded", "false");
+      setTimeout(function () {
+        document.getElementById("cv-list").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }, 0);
+    });
+
     /* mobile: legend sits behind a toggle button that doubles as the active-filter tag */
     var toggle = cv.querySelector(".skills-toggle");
     function syncToggle() {
@@ -215,7 +256,7 @@
         toggle.setAttribute("data-group", c ? c.parentNode.getAttribute("data-group") : "");
         toggle.classList.add("is-active");
       } else {
-        toggle.textContent = "Filter by skill or tool";
+        toggle.textContent = "See full list of skills";
         toggle.removeAttribute("data-group");
         toggle.classList.remove("is-active");
       }
