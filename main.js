@@ -80,6 +80,53 @@
     });
   }
 
+
+  /* ---- CV: filter bullets by skill; hover a bullet to see its skills ---- */
+  var legend = document.querySelector(".skills-legend");
+  if (legend) {
+    var chips = {};
+    legend.querySelectorAll("button[data-skill]").forEach(function (btn) {
+      chips[btn.getAttribute("data-skill")] = btn;
+    });
+    var bullets = document.querySelectorAll(".cv-bullets li[data-skills]");
+    var active = null;
+
+    function skillsOf(li) { return li.getAttribute("data-skills").split(" "); }
+    function chipLi(key) { return chips[key] && chips[key].parentNode; }
+
+    function setActive(key) {
+      active = key;
+      Object.keys(chips).forEach(function (k) {
+        var on = k === key;
+        chips[k].setAttribute("aria-pressed", on ? "true" : "false");
+        chips[k].parentNode.classList.toggle("is-active", on);
+      });
+      var group = key ? chipLi(key).getAttribute("data-group") : null;
+      bullets.forEach(function (li) {
+        var hit = !!key && skillsOf(li).indexOf(key) !== -1;
+        li.classList.toggle("is-match", hit);
+        if (hit) li.setAttribute("data-group", group); else li.removeAttribute("data-group");
+        if (hit) { var d = li.closest("details"); if (d) d.open = true; }
+      });
+    }
+
+    legend.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-skill]");
+      if (!btn) return;
+      var key = btn.getAttribute("data-skill");
+      setActive(active === key ? null : key);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && active) setActive(null); });
+
+    function relate(li, on) {
+      skillsOf(li).forEach(function (k) { var c = chipLi(k); if (c) c.classList.toggle("is-related", on); });
+    }
+    bullets.forEach(function (li) {
+      li.addEventListener("mouseenter", function () { relate(li, true); });
+      li.addEventListener("mouseleave", function () { relate(li, false); });
+    });
+  }
+
   /* ---- Booking pop-up (Google Calendar scheduling) ---- */
   var dialog = document.getElementById("book-dialog");
   if (dialog) {
