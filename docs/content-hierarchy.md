@@ -14,6 +14,14 @@ marked *Strong* or *Moderate* go on the page. *Thin* rows stay off.
 
 ---
 
+## Current home page order (supersedes the table below where they differ)
+
+Hero → **01 Experience** (CV: skills legend + 7 roles, bullets in native
+`<details>`; roles with 8+ bullets show colour-coded focus labels above the
+toggle) → **02 Tools I built** → **03 Problems** → **04 Consultation**.
+Nav: Experience · Built · Request a consultation. Experiments, Track record
+and About stay hidden in comments.
+
 ## Page order
 
 | # | Section | Job | Components | Source |

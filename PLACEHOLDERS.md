@@ -11,7 +11,9 @@ reasoning: `docs/content-hierarchy.md`.
 - **A LEARNED experiment** — `[[one experiment with a result]]`,
   `[[hypothesis]]`, `[[result, one sentence]]`, `[[date]]`. A log with
   nothing learned reads as a to-do list; keep at least one finished entry.
-- **pmm.zone** — shown as "Coming soon". Switch to a link once it is live.
+- **pmm.zone** — linked from the Competitive intelligence card in 02 / Tools as "Currently working on: pmm.zone" (https://pmm.zone). Confirm the site is live before launch.
+- **Experience taglines** — the one-line objective per role in 01 / Experience are drafts. Edit freely.
+- **CtrlPrint logo** — monogram tile; the only favicon found was hosted off-domain. Add `assets/logos/ctrlprint.*` and swap the `.cv-mono` span for an `<img>`.
 
 ## Built with PMM OS
 
