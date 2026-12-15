@@ -27,6 +27,9 @@
   --surface: #FFFFFF;  /* system nodes, cards */
   --tint: #ECE9E1;     /* callouts, table headers */
   --on-ink: #F6F4EF;
+  --g-pmm: var(--signal);   /* Product marketing skills */
+  --g-crm: #1F6F6B;        /* Lifecycle marketing & CRM: muted teal */
+  --g-build: #2F5FA8;      /* Analytics & building: muted blue */
 
   --font: "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
 
@@ -45,12 +48,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0E0E0D; --ink: #EDEBE6; --muted: #9A9892; --rule: #2A2A27;
     --signal: #F07A52; --surface: #171715; --tint: #1A1A18; --on-ink: #0E0E0D;
+    --g-crm: #5FB8B0; --g-build: #7FA6E8;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0E0E0D; --ink: #EDEBE6; --muted: #9A9892; --rule: #2A2A27;
   --signal: #F07A52; --surface: #171715; --tint: #1A1A18; --on-ink: #0E0E0D;
+  --g-crm: #5FB8B0; --g-build: #7FA6E8;
   color-scheme: dark;
 }
 
@@ -186,6 +191,8 @@ table { border-collapse: collapse; width: 100%; }
 .feature h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
 .feature p { margin: 0; color: var(--muted); font-size: 19px; line-height: 1.3; max-width: 60ch; }
 .feature .why { color: var(--ink); }
+.feature .feature-note { color: var(--ink); font-size: 16px; }
+.feature-note a { color: var(--signal); text-underline-offset: 4px; }
 @media (max-width: 720px) { .feature-grid { grid-template-columns: 1fr; } }
 
 /* ---- Experiment log (hidden section) ---- */
@@ -239,6 +246,49 @@ table { border-collapse: collapse; width: 100%; }
 @media (max-width: 980px) {
   .about-grid { grid-template-columns: 1fr; gap: var(--s-48); }
   .about-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: var(--s-32); }
+}
+
+/* ---- Experience (CV) ---- */
+.skills-legend { display: flex; flex-direction: column; gap: var(--s-24); width: 100%; }
+.skills-group .fit-label { margin-bottom: var(--s-8); }
+.cv-tags { display: flex; flex-wrap: wrap; gap: var(--s-8); }
+.cv-tags li {
+  --g: var(--ink);
+  font-size: 16px; line-height: 1.2; padding: var(--s-4) var(--s-12);
+  border: 1px solid var(--g);
+  background: color-mix(in srgb, var(--g) 10%, var(--bg));
+  color: color-mix(in srgb, var(--g) 78%, var(--ink));
+}
+.cv-tags li[data-group="pmm"] { --g: var(--g-pmm); }
+.cv-tags li[data-group="crm"] { --g: var(--g-crm); }
+.cv-tags li[data-group="build"] { --g: var(--g-build); }
+
+.cv-list { width: 100%; border-bottom: 1px solid var(--rule); }
+.cv-role { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-16); padding-block: var(--s-24); border-top: 1px solid var(--rule); }
+.cv-head { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--s-16); align-items: center; width: 100%; }
+.cv-head > * { margin: 0; }
+.cv-logo { width: 32px; height: 32px; object-fit: contain; background: var(--surface); border: 1px solid var(--rule); padding: 2px; }
+.cv-mono { display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500; line-height: 1; color: var(--ink); }
+.cv-who h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+.cv-title { font-size: 16px; line-height: 1.3; color: var(--muted); margin: 0; }
+.cv-years { font-size: 16px; font-weight: 500; color: var(--muted); text-align: right; white-space: nowrap; }
+.cv-tagline { margin: 0; font-size: 20px; line-height: 1.3; color: var(--ink); max-width: 60ch; }
+.cv-more summary {
+  display: inline-flex; align-items: center; gap: var(--s-8); cursor: pointer;
+  font-size: 16px; font-weight: 500; line-height: 1.2; color: var(--muted); list-style: none;
+}
+.cv-more summary::-webkit-details-marker { display: none; }
+.cv-more summary::before { content: "+"; display: inline-block; width: 16px; text-align: center; color: var(--signal); }
+.cv-more[open] summary::before { content: "\2212"; }
+.cv-more summary:hover { color: var(--ink); }
+.cv-bullets { margin-top: var(--s-16); display: flex; flex-direction: column; gap: var(--s-8); max-width: 70ch; }
+.cv-bullets li { font-size: 18px; line-height: 1.35; color: var(--muted); padding-left: var(--s-16); position: relative; }
+.cv-bullets li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 1px; background: var(--muted); }
+@media (max-width: 720px) {
+  .cv-head { grid-template-columns: 32px minmax(0, 1fr); row-gap: var(--s-4); }
+  .cv-years { grid-column: 2; text-align: left; }
+  .cv-who h3 { font-size: 22px; }
+  .cv-tagline { font-size: 18px; }
 }
 
 /* ---- Contact ---- */
