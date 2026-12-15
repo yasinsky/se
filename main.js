@@ -115,6 +115,12 @@
         var c = chipsFor(next.attr, next.key, legend)[0];
         group = c && c.parentNode.getAttribute("data-group");
       }
+      cv.querySelectorAll(".cv-role .cv-tags").forEach(function (strip) {
+        var on = strip.querySelector("li.is-active button");
+        if (on && strip.scrollWidth > strip.clientWidth) {
+          strip.scrollTo({ left: Math.max(0, on.offsetLeft - strip.clientWidth / 2 + on.offsetWidth / 2), behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      });
       bullets.forEach(function (li) {
         var hit = !!next && listOf(li, next.attr).indexOf(next.key) !== -1;
         li.classList.toggle("is-match", hit);
@@ -204,6 +210,18 @@
         if (first) first.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       }
     });
+
+
+    /* role chip strips: fade the right edge while more chips are off-screen */
+    var strips = cv.querySelectorAll(".cv-role .cv-tags");
+    function flagStrips() {
+      strips.forEach(function (s) {
+        s.classList.toggle("is-more", s.scrollLeft + s.clientWidth < s.scrollWidth - 2);
+      });
+    }
+    strips.forEach(function (s) { s.addEventListener("scroll", flagStrips, { passive: true }); });
+    window.addEventListener("resize", flagStrips);
+    flagStrips();
 
     /* ---- compact sticky bar: category buttons open a chip panel ---- */
     var syncBar = function () {};
