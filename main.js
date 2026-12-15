@@ -141,6 +141,24 @@
         if (i !== -1 && !d.open) autoOpened.splice(i, 1);
       });
     });
+    var tip = document.getElementById("skills-tip");
+    var tipCat = tip && tip.querySelector(".skills-tip-cat");
+    var catNames = { pmm: "Product marketing", crm: "Growth & lifecycle", build: "Building & operations", tool: "Tools" };
+    function showTip(e) {
+      var btn = e.target.closest && e.target.closest(".cv-tags button");
+      if (!btn || !tip) return;
+      var g = btn.parentNode.getAttribute("data-group");
+      tipCat.textContent = catNames[g] || "";
+      tip.setAttribute("data-group", g);
+      tip.classList.add("is-on");
+    }
+    function hideTip(e) {
+      if (tip && e.target.closest && e.target.closest(".cv-tags button")) tip.classList.remove("is-on");
+    }
+    cv.addEventListener("mouseover", showTip);
+    cv.addEventListener("mouseout", hideTip);
+    cv.addEventListener("focusin", showTip);
+    cv.addEventListener("focusout", hideTip);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && active) setActive(null); });
 
     function relate(li, on) {

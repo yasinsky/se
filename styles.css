@@ -265,8 +265,6 @@ table { border-collapse: collapse; width: 100%; }
   .skills-legend { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px; padding-block: var(--s-8); }
   .skills-legend .cv-tags button { font-size: 13px; padding: 1px 7px; }
   .skills-legend .skills-group, .skills-legend .skills-group .cv-tags { display: contents; }
-  .skills-legend .skills-group .fit-label { margin: 0 var(--s-4) 0 var(--s-12); }
-  .skills-legend .skills-group:first-child .fit-label { margin-left: 0; }
 }
 .cv-role .cv-tags { gap: 6px; }
 [data-group="pmm"] { --g: var(--g-pmm); }
@@ -324,6 +322,29 @@ table { border-collapse: collapse; width: 100%; }
   .cv-who h3 { font-size: 22px; }
   .cv-tagline { font-size: 18px; }
 }
+
+/* Category hint shown in the label column while hovering a chip */
+.skills-tip { display: none; }
+@media (min-width: 861px) {
+  .section-side { position: relative; }
+  .skills-tip {
+    display: block; position: sticky; top: 84px; margin-top: var(--s-48);
+    opacity: 0; transition: opacity 0.15s ease; pointer-events: none;
+  }
+  .skills-tip.is-on { opacity: 1; }
+  .skills-tip p { margin: 0; font-size: 14px; line-height: 1.3; }
+  .skills-tip-cat { font-weight: 500; color: var(--g, var(--ink)); }
+  .skills-tip-hint { color: var(--muted); margin-top: var(--s-4) !important; }
+}
+.btn-secondary { background: transparent; color: var(--ink); }
+.btn-secondary:hover { background: var(--tint); opacity: 1; }
+.cv-download { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-8); }
+.cv-download > * { margin: 0; }
+.fine-print { font-size: 14px; line-height: 1.3; color: var(--muted); }
+
+/* Okko's mark is black on transparent: give it a light tile in dark mode */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cv-logo[src*="okko"] { background: #F6F4EF; } }
+:root[data-theme="dark"] .cv-logo[src*="okko"] { background: #F6F4EF; }
 
 /* ---- Contact ---- */
 .section-contact { border-bottom: none; }
