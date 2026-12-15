@@ -267,6 +267,17 @@
       syncBar();
     }
 
+    /* clicking a highlighted bullet means they found it: clear the filter, keep the role open */
+    cv.addEventListener("click", function (e) {
+      var li = e.target.closest(".cv-bullets li.is-match");
+      if (!li || !active) return;
+      if (window.getSelection && String(window.getSelection())) return; /* don't interrupt text selection */
+      autoOpened = [];
+      setActive(null);
+      updateTip();
+      syncBar();
+    });
+
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && active) { setActive(null); updateTip(); syncBar(); } });
 
     function relate(li, on) {
