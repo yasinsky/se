@@ -186,6 +186,7 @@
     cv.addEventListener("focusout", hideTip);
     cv.addEventListener("click", function (e) {
       if (!e.target.closest(".cv-tags button")) return;
+      if (e.target.closest(".skills-bar-panel")) { hoverGroup = null; hoverBtn = null; }
       updateTip();
       if (active) {
         var first = cv.querySelector(".cv-bullets li.is-match");
@@ -193,16 +194,69 @@
       }
     });
 
-    /* keep the sticky offset in sync with the legend's height */
-    function syncLegendH() {
-      var sticky = window.getComputedStyle(legend).position === "sticky";
-      cv.style.setProperty("--legend-h", sticky ? legend.offsetHeight + "px" : "0px");
-    }
-    syncLegendH();
-    window.addEventListener("resize", syncLegendH);
-    if ("ResizeObserver" in window) new ResizeObserver(syncLegendH).observe(legend);
+    /* ---- compact sticky bar: category buttons open a chip panel ---- */
+    var syncBar = function () {};
+    var bar = document.getElementById("skills-bar");
+    var deskMQ = window.matchMedia("(min-width: 861px) and (min-height: 640px)");
+    if (bar) {
+      var inner = document.createElement("div");
+      inner.className = "skills-bar-inner";
+      var activeBtn = document.createElement("button");
+      activeBtn.type = "button"; activeBtn.className = "skills-bar-active"; activeBtn.hidden = true;
+      var panel = document.createElement("div");
+      panel.className = "skills-bar-panel"; panel.hidden = true;
+      var catBtns = [];
+      legend.querySelectorAll(".skills-group").forEach(function (grp) {
+        var label = grp.querySelector(".fit-label").textContent;
+        var g = grp.querySelector("li").getAttribute("data-group");
+        var cb = document.createElement("button");
+        cb.type = "button"; cb.className = "skills-bar-cat"; cb.textContent = label;
+        cb.setAttribute("data-group", g); cb.setAttribute("aria-expanded", "false");
+        var list = grp.querySelector(".cv-tags").cloneNode(true);
+        list.hidden = true;
+        panel.appendChild(list);
+        cb.addEventListener("click", function () {
+          var open = cb.getAttribute("aria-expanded") === "true";
+          closePanel();
+          if (!open) { cb.setAttribute("aria-expanded", "true"); list.hidden = false; panel.hidden = false; }
+        });
+        catBtns.push({ btn: cb, list: list });
+        inner.appendChild(cb);
+      });
+      inner.appendChild(activeBtn);
+      inner.appendChild(panel);
+      bar.appendChild(inner);
 
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && active) { setActive(null); updateTip(); } });
+      function closePanel() {
+        panel.hidden = true;
+        catBtns.forEach(function (c) { c.btn.setAttribute("aria-expanded", "false"); c.list.hidden = true; });
+      }
+      /* choosing a chip in the panel closes it */
+      panel.addEventListener("click", function (e) { if (e.target.closest("button")) closePanel(); });
+      document.addEventListener("click", function (e) { if (!e.target.closest(".skills-bar")) closePanel(); });
+      activeBtn.addEventListener("click", function () { setActive(null); updateTip(); syncBar(); });
+
+      syncBar = function () {
+        if (active) {
+          var c = chipsFor(active.attr, active.key, legend)[0];
+          activeBtn.setAttribute("data-group", c ? c.parentNode.getAttribute("data-group") : "");
+          activeBtn.textContent = active.key + " \u00d7";
+          activeBtn.hidden = false;
+        } else { activeBtn.hidden = true; }
+        var on = deskMQ.matches && legend.getBoundingClientRect().bottom < 72;
+        bar.classList.toggle("is-on", on);
+        cv.style.setProperty("--legend-h", on ? inner.offsetHeight + "px" : "0px");
+        var hh = 0;
+        cv.querySelectorAll(".cv-head").forEach(function (h) { hh = Math.max(hh, h.offsetHeight); });
+        cv.style.setProperty("--head-h", deskMQ.matches ? hh + "px" : "0px");
+      };
+      cv.addEventListener("click", function () { setTimeout(syncBar, 0); });
+      window.addEventListener("scroll", syncBar, { passive: true });
+      window.addEventListener("resize", syncBar);
+      syncBar();
+    }
+
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && active) { setActive(null); updateTip(); syncBar(); } });
 
     function relate(li, on) {
       listOf(li, "data-skill").forEach(function (k) {
