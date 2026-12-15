@@ -310,6 +310,7 @@ table { border-collapse: collapse; width: 100%; }
 .cv-more summary::before { content: "+"; display: inline-block; width: 16px; text-align: center; color: var(--signal); }
 .cv-more[open] summary::before { content: "\2212"; }
 .cv-more summary:hover { color: var(--ink); }
+.cv-more:not([open]) .s-hide, .cv-more[open] .s-show { display: none; }
 .cv-bullets { margin-top: var(--s-16); display: flex; flex-direction: column; gap: var(--s-8); max-width: 70ch; }
 .cv-bullets li { font-size: 18px; line-height: 1.35; color: var(--muted); padding: 2px 8px 2px 24px; margin-inline: -8px; position: relative; }
 .cv-bullets li::before { content: ""; position: absolute; left: 8px; top: 0.95em; width: 6px; height: 1px; background: var(--muted); }
