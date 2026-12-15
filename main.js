@@ -260,6 +260,9 @@
         var hh = 0;
         cv.querySelectorAll(".cv-head").forEach(function (h) { hh = Math.max(hh, h.offsetHeight); });
         cv.style.setProperty("--head-h", deskMQ.matches ? hh + "px" : "0px");
+        var ch = 0;
+        cv.querySelectorAll(".cv-role .cv-tags").forEach(function (t) { ch = Math.max(ch, t.offsetHeight); });
+        cv.style.setProperty("--chips-h", deskMQ.matches ? ch + "px" : "0px");
       };
       cv.addEventListener("click", function () { setTimeout(syncBar, 0); });
       window.addEventListener("scroll", syncBar, { passive: true });
@@ -267,11 +270,11 @@
       syncBar();
     }
 
-    /* clicking a highlighted bullet means they found it: clear the filter, keep the role open */
-    cv.addEventListener("click", function (e) {
+    /* double-clicking a highlighted bullet means they found it: clear the filter, keep the role open */
+    cv.addEventListener("dblclick", function (e) {
       var li = e.target.closest(".cv-bullets li.is-match");
       if (!li || !active) return;
-      if (window.getSelection && String(window.getSelection())) return; /* don't interrupt text selection */
+      if (window.getSelection) window.getSelection().removeAllRanges();
       autoOpened = [];
       setActive(null);
       updateTip();
