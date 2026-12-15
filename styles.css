@@ -321,32 +321,16 @@ table { border-collapse: collapse; width: 100%; }
   .cv-tagline { font-size: 18px; }
 }
 
-/* Mobile: legend collapsed behind one button */
-.skills-toggle, .skills-jump, .cv-chips-more { display: none; }
-@media (max-width: 860px) { .skills-jump, .cv-chips-more { display: block; } }
-.cv-list { scroll-margin-top: 80px; }
+/* Mobile: dashed "+N more skills" button under each role's chips */
+.cv-chips-more { display: none; }
 @media (max-width: 860px) {
-  .skills-toggle {
-    display: block; font: 500 16px/1.2 var(--font); padding: var(--s-8) var(--s-16); cursor: pointer; border-radius: 0;
-    background: transparent; color: var(--ink); border: 1px solid var(--ink); text-align: left;
-  }
-  .skills-toggle::after { content: " \25BE"; }
-  .skills-toggle[aria-expanded="true"]::after { content: " \25B4"; }
-  .skills-toggle.is-active { background: var(--g, var(--ink)); color: var(--bg); border-color: var(--g, var(--ink)); }
-  .skills-toggle.is-active::after { content: " \00d7"; }
-  .skills-legend:not(.is-open) { display: none; }
-  .skills-jump {
-    position: sticky; bottom: 0; z-index: 3; width: calc(100% + 2 * var(--gutter)); margin: var(--s-8) calc(-1 * var(--gutter)) 0;
-    padding: var(--s-16) var(--gutter); font: 500 16px/1.2 var(--font); text-align: left; cursor: pointer; border-radius: 0;
-    background: var(--ink); color: var(--on-ink); border: 0;
-  }
-  .cv-role .cv-tags:not(.is-expanded) li[data-extra]:not(.is-active) { display: none; }
   .cv-chips-more {
-    font: 500 14px/1.2 var(--font); padding: 2px var(--s-8); cursor: pointer; border-radius: 0;
+    display: block; font: 500 14px/1.2 var(--font); padding: 2px var(--s-8); cursor: pointer; border-radius: 0;
     background: transparent; color: var(--muted); border: 1px dashed var(--muted); align-self: flex-start;
   }
-  .skills-legend { margin-top: calc(-1 * var(--s-24)); }
+  .cv-role .cv-tags:not(.is-expanded) li[data-extra]:not(.is-active) { display: none; }
 }
+.cv-list { scroll-margin-top: 80px; }
 
 /* Category hint shown in the label column while hovering a chip */
 .skills-tip { display: none; }
