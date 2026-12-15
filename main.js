@@ -81,45 +81,75 @@
   }
 
 
-  /* ---- CV: filter bullets by skill; hover a bullet to see its skills ---- */
-  var legend = document.querySelector(".skills-legend");
+  /* ---- CV: filter bullets by skill or tool; hover a bullet to see what it covers ---- */
+  var cv = document.getElementById("experience");
+  var legend = cv && cv.querySelector(".skills-legend");
   if (legend) {
-    var chips = {};
-    legend.querySelectorAll("button[data-skill]").forEach(function (btn) {
-      chips[btn.getAttribute("data-skill")] = btn;
-    });
-    var bullets = document.querySelectorAll(".cv-bullets li[data-skills]");
-    var active = null;
+    var bullets = cv.querySelectorAll(".cv-bullets li[data-id]");
+    var active = null; /* { attr: "data-skill" | "data-tool", key: "..." } */
+    var autoOpened = [];
 
-    function skillsOf(li) { return li.getAttribute("data-skills").split(" "); }
-    function chipLi(key) { return chips[key] && chips[key].parentNode; }
-
-    function setActive(key) {
-      active = key;
-      Object.keys(chips).forEach(function (k) {
-        var on = k === key;
-        chips[k].setAttribute("aria-pressed", on ? "true" : "false");
-        chips[k].parentNode.classList.toggle("is-active", on);
-      });
-      var group = key ? chipLi(key).getAttribute("data-group") : null;
-      bullets.forEach(function (li) {
-        var hit = !!key && skillsOf(li).indexOf(key) !== -1;
-        li.classList.toggle("is-match", hit);
-        if (hit) li.setAttribute("data-group", group); else li.removeAttribute("data-group");
-        if (hit) { var d = li.closest("details"); if (d) d.open = true; }
+    function listOf(li, attr) {
+      var v = li.getAttribute(attr === "data-skill" ? "data-skills" : "data-tools");
+      return v ? v.split("|") : [];
+    }
+    function chipsFor(attr, key, scope) {
+      return Array.prototype.filter.call(scope.querySelectorAll("button[" + attr + "]"), function (b) {
+        return b.getAttribute(attr) === key;
       });
     }
 
-    legend.addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-skill]");
+    function setActive(next) {
+      active = next;
+      cv.querySelectorAll(".cv-tags button").forEach(function (btn) {
+        var attr = btn.hasAttribute("data-skill") ? "data-skill" : "data-tool";
+        var on = !!next && next.attr === attr && btn.getAttribute(attr) === next.key;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.parentNode.classList.toggle("is-active", on);
+      });
+      autoOpened.forEach(function (d) { d.open = false; });
+      autoOpened = [];
+      cv.classList.toggle("is-filtering", !!next);
+      var group = null;
+      if (next) {
+        var c = chipsFor(next.attr, next.key, legend)[0];
+        group = c && c.parentNode.getAttribute("data-group");
+      }
+      bullets.forEach(function (li) {
+        var hit = !!next && listOf(li, next.attr).indexOf(next.key) !== -1;
+        li.classList.toggle("is-match", hit);
+        if (hit) li.setAttribute("data-group", group); else li.removeAttribute("data-group");
+        if (hit) {
+          var d = li.closest("details");
+          if (d && !d.open) { d.open = true; if (autoOpened.indexOf(d) === -1) autoOpened.push(d); }
+        }
+      });
+    }
+
+    cv.addEventListener("click", function (e) {
+      var btn = e.target.closest(".cv-tags button");
       if (!btn) return;
-      var key = btn.getAttribute("data-skill");
-      setActive(active === key ? null : key);
+      var attr = btn.hasAttribute("data-skill") ? "data-skill" : "data-tool";
+      var key = btn.getAttribute(attr);
+      var same = active && active.attr === attr && active.key === key;
+      setActive(same ? null : { attr: attr, key: key });
+    });
+    /* a manual toggle takes the details out of the auto-open set */
+    cv.querySelectorAll("details.cv-more").forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        var i = autoOpened.indexOf(d);
+        if (i !== -1 && !d.open) autoOpened.splice(i, 1);
+      });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && active) setActive(null); });
 
     function relate(li, on) {
-      skillsOf(li).forEach(function (k) { var c = chipLi(k); if (c) c.classList.toggle("is-related", on); });
+      listOf(li, "data-skill").forEach(function (k) {
+        chipsFor("data-skill", k, legend).forEach(function (b) { b.parentNode.classList.toggle("is-related", on); });
+      });
+      listOf(li, "data-tool").forEach(function (k) {
+        chipsFor("data-tool", k, legend).forEach(function (b) { b.parentNode.classList.toggle("is-related", on); });
+      });
     }
     bullets.forEach(function (li) {
       li.addEventListener("mouseenter", function () { relate(li, true); });
