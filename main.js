@@ -142,24 +142,67 @@
       });
     });
     var tip = document.getElementById("skills-tip");
+    var tipName = tip && tip.querySelector(".skills-tip-name");
     var tipCat = tip && tip.querySelector(".skills-tip-cat");
+    var tipHint = tip && tip.querySelector(".skills-tip-hint");
     var catNames = { pmm: "Product marketing", crm: "Growth & lifecycle", build: "Building & operations", tool: "Tools" };
+    var hoverGroup = null, hoverBtn = null;
+
+    function updateTip() {
+      if (!tip) return;
+      var hoverIsActive = !!active && !!hoverBtn && hoverBtn.getAttribute(active.attr) === active.key;
+      if (hoverGroup && !hoverIsActive) {
+        tipName.textContent = "";
+        tipCat.textContent = catNames[hoverGroup] || "";
+        tipHint.textContent = "Click to highlight where it was used";
+        tip.setAttribute("data-group", hoverGroup);
+        tip.classList.add("is-on");
+      } else if (active) {
+        var c = chipsFor(active.attr, active.key, legend)[0];
+        var g = c && c.parentNode.getAttribute("data-group");
+        var n = cv.querySelectorAll(".cv-bullets li.is-match").length;
+        tipName.textContent = active.key;
+        tipCat.textContent = (catNames[g] || "") + " \u00b7 " + n + (n === 1 ? " bullet" : " bullets");
+        tipHint.textContent = "Click again or press Esc to clear";
+        tip.setAttribute("data-group", g);
+        tip.classList.add("is-on");
+      } else {
+        tip.classList.remove("is-on");
+      }
+    }
     function showTip(e) {
       var btn = e.target.closest && e.target.closest(".cv-tags button");
-      if (!btn || !tip) return;
-      var g = btn.parentNode.getAttribute("data-group");
-      tipCat.textContent = catNames[g] || "";
-      tip.setAttribute("data-group", g);
-      tip.classList.add("is-on");
+      if (!btn) return;
+      hoverBtn = btn;
+      hoverGroup = btn.parentNode.getAttribute("data-group");
+      updateTip();
     }
     function hideTip(e) {
-      if (tip && e.target.closest && e.target.closest(".cv-tags button")) tip.classList.remove("is-on");
+      if (e.target.closest && e.target.closest(".cv-tags button")) { hoverGroup = null; hoverBtn = null; updateTip(); }
     }
     cv.addEventListener("mouseover", showTip);
     cv.addEventListener("mouseout", hideTip);
     cv.addEventListener("focusin", showTip);
     cv.addEventListener("focusout", hideTip);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && active) setActive(null); });
+    cv.addEventListener("click", function (e) {
+      if (!e.target.closest(".cv-tags button")) return;
+      updateTip();
+      if (active) {
+        var first = cv.querySelector(".cv-bullets li.is-match");
+        if (first) first.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
+    });
+
+    /* keep the sticky offset in sync with the legend's height */
+    function syncLegendH() {
+      var sticky = window.getComputedStyle(legend).position === "sticky";
+      cv.style.setProperty("--legend-h", sticky ? legend.offsetHeight + "px" : "0px");
+    }
+    syncLegendH();
+    window.addEventListener("resize", syncLegendH);
+    if ("ResizeObserver" in window) new ResizeObserver(syncLegendH).observe(legend);
+
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && active) { setActive(null); updateTip(); } });
 
     function relate(li, on) {
       listOf(li, "data-skill").forEach(function (k) {
