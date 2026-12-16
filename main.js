@@ -126,9 +126,23 @@
       });
     }
 
+    var scrollRole = null;
+    /* the role a tag click belongs to: its own, else the one being read under the sticky header and bar.
+       Read this before filtering, which opens details and moves the page. */
+    function roleFor(btn) {
+      var own = btn.closest(".cv-role");
+      if (own) return own;
+      var header = document.querySelector("header");
+      var inner = cv.querySelector(".skills-bar-inner");
+      var line = Math.max(header ? header.getBoundingClientRect().bottom : 0, inner ? inner.getBoundingClientRect().bottom : 0);
+      return Array.prototype.find.call(cv.querySelectorAll(".cv-role"), function (r) {
+        return r.getBoundingClientRect().bottom > line + 80;
+      }) || null;
+    }
     cv.addEventListener("click", function (e) {
       var btn = e.target.closest(".cv-tags button");
       if (!btn) return;
+      scrollRole = roleFor(btn);
       var attr = btn.hasAttribute("data-skill") ? "data-skill" : "data-tool";
       var key = btn.getAttribute(attr);
       var same = active && active.attr === attr && active.key === key;
@@ -173,7 +187,7 @@
         var n = cv.querySelectorAll(".cv-bullets li.is-match").length;
         tipName.textContent = active.key;
         tipCat.textContent = (catNames[g] || "") + " \u00b7 " + n + (n === 1 ? " bullet" : " bullets");
-        tipHint.textContent = "Click again or press Esc to clear";
+        tipHint.textContent = "Press Esc to clear";
         tip.setAttribute("data-group", g);
         tip.classList.add("is-on");
       } else {
@@ -200,7 +214,11 @@
       if (e.target.closest(".skills-bar-panel")) { hoverGroup = null; hoverBtn = null; }
       updateTip();
       if (active) {
-        var first = cv.querySelector(".cv-bullets li.is-match");
+        /* first match in this role; if it has none, the next one further down */
+        var matches = Array.prototype.slice.call(cv.querySelectorAll(".cv-bullets li.is-match"));
+        var first = matches.find(function (li) {
+          return !scrollRole || scrollRole.contains(li) || (scrollRole.compareDocumentPosition(li) & Node.DOCUMENT_POSITION_FOLLOWING);
+        }) || matches[0];
         if (first) first.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       }
     });
